@@ -75,7 +75,7 @@ data:
     # If the peer is using a loopback IP address, the tracker assumes that the peer
     # is in the same network as the tracker and will use the tracker’s IP address instead.
     # set to services.k8s.kiwix.org IP as it's the public IP for tracker.openzim.org
-    external_ip = "51.159.30.163"
+    external_ip = "195.154.90.157"
     # Weather the tracker is behind a reverse proxy or not.
     # If the tracker is behind a reverse proxy, the X-Forwarded-For header
     # sent from the proxy will be used to get the client’s IP address.
