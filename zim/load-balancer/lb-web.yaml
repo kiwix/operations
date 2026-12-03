@@ -242,7 +242,7 @@ spec:
             name: lb-web-service
             port:
               name: mb-api
-      - path: /zim/(.+)\.zim\.lb$
+      - path: /zim/(.+)\.zim\.(lb|magnet|torrent)$
         pathType: ImplementationSpecific
         backend:
           service:
