@@ -45,7 +45,8 @@ data:
     # It serves as a guideline for clients to know how often
     # they should contact the tracker for updates on the peer list,
     # while ensuring that the tracker is not overwhelmed with requests.
-    interval_min = 300
+    interval = 30
+    
     # Minimum announce interval. Clients must not reannounce more frequently than this.
     # It establishes the shortest allowed wait time.
     # This is an optional parameter in the protocol
@@ -55,7 +56,8 @@ data:
     # Clients should respect this value to prevent sending too many requests
     # in a short period, which could lead to excessive load on the tracker
     # or even getting banned by the tracker for not adhering to the rules.
-    interval = 60
+    interval_min = 30
+    
 
     # Database configuration.
     [core.database]
