@@ -22,3 +22,5 @@ kubeconfig-*.yaml
 
 junk/
 conf/
+
+nextcloud/all-in-one/

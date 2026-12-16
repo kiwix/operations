@@ -1,0 +1,69 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nextcloud-backup
+  namespace: nextcloud
+spec:
+  schedule: "@daily"
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      template:
+        spec:
+          containers:
+            - name: borg-backup
+              image: ghcr.io/kiwix/borg-backup:latest
+              imagePullPolicy: Always
+              volumeMounts:
+              - name: aio-database
+                mountPath: "/storage/aio-database"
+                readOnly: true
+              - name: aio-database-dump
+                mountPath: "/storage/aio-database-dump"
+                readOnly: true
+              - name: aio-nextcloud
+                mountPath: "/storage/aio-nextcloud"
+                readOnly: true
+              - name: aio-nextcloud-data
+                mountPath: "/storage/aio-nextcloud-data"
+                readOnly: true
+              - name: aio-talk-recording
+                mountPath: "/storage/aio-talk-recording"
+                readOnly: true
+              envFrom:
+                - secretRef:
+                    name: backup-credentials
+              env:
+                - name: BORGBASE_NAME
+                  value: "nextcloud"
+                - name: BITWARDEN_EMAIL
+                  value: "contact+bitwarden-slave@kiwix.org"
+              command: ["single-backup"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  memory: 256Mi
+          volumes:
+          - name: aio-database
+            persistentVolumeClaim:
+              claimName: nextcloud-aio-database
+          - name: aio-database-dump
+            persistentVolumeClaim:
+              claimName: nextcloud-aio-database-dump
+          - name: aio-nextcloud
+            persistentVolumeClaim:
+              claimName: nextcloud-aio-nextcloud
+          - name: aio-nextcloud-data
+            persistentVolumeClaim:
+              claimName: nextcloud-aio-nextcloud-data
+          - name: aio-talk-recording
+            persistentVolumeClaim:
+              claimName: nextcloud-aio-talk-recording
+          restartPolicy: Never
+          nodeSelector:
+            k8s.kiwix.org/role: "services"
