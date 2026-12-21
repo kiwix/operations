@@ -97,6 +97,11 @@ spec:
         env:
           - name: HTTP_SERVER_PORT
             value: "5000"
+          - name: HTTP_SERVER_API_TOKEN
+            valueFrom:
+              secretKeyRef:
+                name: lb-secrets
+                key: API_TOKEN
         volumeMounts:
           - name: configs
             subPath: mirrorbrain.conf
@@ -222,6 +227,13 @@ spec:
             port:
               name: http
       - path: /status.json
+        pathType: Exact
+        backend:
+          service:
+            name: lb-web-service
+            port:
+              name: mb-api
+      - path: /well-known/mirrors-speed
         pathType: Exact
         backend:
           service:
