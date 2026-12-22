@@ -17,8 +17,6 @@ OPDS_NAV_MIMETYPE = (
     "application/atom+xml;profile=opds-catalog;kind=navigation;charset=utf-8"
 )
 OPDS_ENDPOINTS = {
-    "/catalog/root.xml": "application/atom+xml;profile=opds-catalog;"
-    "kind=acquisition;charset=utf-8",
     "/catalog/v2/root.xml": OPDS_NAV_MIMETYPE,
     "/catalog/v2/searchdescription.xml": "application/opensearchdescription+xml",
     "/catalog/v2/entries": "application/atom+xml;profile=opds-catalog;"
