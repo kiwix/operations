@@ -18,8 +18,7 @@ spec:
       initContainers:
       - image: docker.io/busybox
         name: create-empty-library
-        command: ["/bin/sh", "-c", 'echo -e "<library version=\"20110515\">\n</library>" > /library/catalog.xml']
-        # command: ["/bin/sh", "-c", 'echo -e "<?xml version="1.0" encoding="UTF-8"?><feed></feed>" > /library/catalog.xml']
+        command: ["/bin/sh", "-c", 'echo -e "<?xml version="1.0" encoding="UTF-8"?><feed></feed>" > /library/catalog.xml']
         volumeMounts:
         - mountPath: "/library"
           name: catalog-volume
@@ -32,7 +31,7 @@ spec:
             memory: "16Mi"
             cpu: "1m"
       containers:
-      - image: ghcr.io/kiwix/catalog-retriever:kiwix-catalog
+      - image: ghcr.io/kiwix/catalog-retriever:latest
         imagePullPolicy: Always
         name: catalog-retriever
         env:
@@ -59,7 +58,7 @@ spec:
           limits:
             memory: "128Mi"
             cpu: "20m"
-      - image: ghcr.io/kiwix/kiwix-tools:3.8.2
+      - image: ghcr.io/kiwix/kiwix-tools:4.0.0
         imagePullPolicy: Always
         command: ["kiwix-serve", "-b", "--library", "--monitorLibrary", "--threads", "16", "--searchLimit", "5", "--nodatealias", "--customIndex", "/data/kiwix-serve-templates/index-template.html", "/library/catalog.xml"]
         name: kiwix-tools

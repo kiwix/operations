@@ -11,10 +11,10 @@ data:
         include /data/maps/kiwix-releases.map;
         include /data/maps/kiwix-nightly.map;
     }
-    limit_conn_zone $remote_addr zone=perip:20m;
-    limit_req_zone $remote_addr zone=ten:20m rate=10r/s;
-    limit_conn_status 429;
-    limit_req_status  429;
+    # limit_conn_zone $remote_addr zone=perip:20m;
+    # limit_req_zone $remote_addr zone=ten:20m rate=10r/s;
+    # limit_conn_status 429;
+    # limit_req_status  429;
 
     server {
       listen 80;
@@ -64,10 +64,10 @@ data:
         types { } default_type "application/json; charset=utf-8";
       }
 
-      # browsing release and nightly is single request to HTML
-      # plus usually an attempt a /favicon.ico
-      limit_req zone=ten burst=20;
-      limit_conn perip 10;
+      # # browsing release and nightly is single request to HTML
+      # # plus usually an attempt a /favicon.ico
+      # limit_req zone=ten burst=20;
+      # limit_conn perip 10;
 
       location / {
         if ($redirect_uri) {

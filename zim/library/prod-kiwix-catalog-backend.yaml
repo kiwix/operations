@@ -16,12 +16,12 @@ spec:
         app: prod-kiwix-catalog-backend-retriever-app
     spec:
       containers:
-      - image: ghcr.io/kiwix/catalog-retriever:kiwix-catalog
+      - image: ghcr.io/kiwix/catalog-retriever:latest
         imagePullPolicy: Always
         name: catalog-retriever
         env:
           - name: SAVE_TO
-            value: "/library/catalog.xml"
+            value: "/library/opds.xml"
           - name: CMS_API_URL
             value: "http://api-service.cms.svc.cluster.local/v1"
           - name: CMS_COLLECTION_ID
@@ -73,16 +73,16 @@ spec:
     spec:
       containers:
         # /!\ manually purge kiwix-serve cache on kiwix-serve version upgrade
-        # curl -X PURGE -H "X-Purge-Type: kiwix-serve" http://library-frontend-service
-      - image: ghcr.io/kiwix/kiwix-tools:3.8.2
+        # curl -X PURGE -H "X-Purge-Type: kiwix-serve" http://prod-kiwix-catalog-frontend-service
+      - image: ghcr.io/kiwix/kiwix-tools:4.0.0
         imagePullPolicy: IfNotPresent
         name: kiwix-tools
-        args: ["kiwix-serve", "--library", "--catalogOnly", "--contentServerURL", "https://browse.library.kiwix.org", "--monitorLibrary", "--threads", "16", "--searchLimit", "5", "--nodatealias", "/library/catalog.xml"]
+        args: ["kiwix-serve", "--library", "--catalogOnly", "--contentServerURL", "https://browse.library.kiwix.org", "--monitorLibrary", "--threads", "16", "--searchLimit", "5", "--nodatealias", "/library/opds.xml"]
         ports:
         - containerPort: 80
         livenessProbe:
           httpGet:
-            path: /catalog/search?count=1
+            path: /catalog/v2/categories
             port: 80
             httpHeaders:
               - name: Host
